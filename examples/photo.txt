@@ -1,0 +1,25 @@
+" Конфигурация сервиса хранения фотографий
+
+set FORMAT = [[JPEG]]
+set QUALITY = 0.95
+
+set STORAGE = {
+    CAPACITY = 500,
+    PATH = [[photos]]
+}
+
+{
+    APPLICATION = [[Photo Cloud]],
+    IMAGE = {
+        FORMAT = ^(FORMAT),
+        QUALITY = ^(QUALITY),
+        WIDTH = 6000,
+        HEIGHT = 4000
+    },
+    STORAGE = ^(STORAGE),
+    EDITOR = {
+        EXPOSURE = -0.5,
+        CONTRAST = .25,
+        BRIGHTNESS = 1.
+    }
+}

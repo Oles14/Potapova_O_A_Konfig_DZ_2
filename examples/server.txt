@@ -1,0 +1,19 @@
+" Конфигурация веб-сервера
+
+set PORT = 8080
+set HOST = [[localhost]]
+set TIMEOUT = 30
+
+{
+    SERVER = {
+        HOST = ^(HOST),
+        PORT = ^(PORT),
+        TIMEOUT = ^(TIMEOUT)
+    },
+    DATABASE = {
+        NAME = [[users]],
+        CONNECTIONS = 100
+    },
+    VERSION = 1.5,
+    LIMIT = 1e3
+}
