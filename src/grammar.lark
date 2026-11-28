@@ -1,0 +1,26 @@
+start: constant* value
+
+constant: "set" NAME "=" value
+
+?value: NUMBER -> number
+      | STRING -> string
+      | dictionary
+      | reference
+
+dictionary: "{" [pair ("," pair)*] "}"
+
+pair: NAME "=" value
+
+reference: "^(" NAME ")"
+
+NAME: /[A-Z]+/
+
+NUMBER: /-?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][-+]?\d+)?/
+
+STRING: /\[\[(?s:.*?)\]\]/
+
+COMMENT: /"[^\r\n]*/
+
+%import common.WS
+%ignore WS
+%ignore COMMENT
